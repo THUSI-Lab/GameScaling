@@ -588,7 +588,7 @@ If you find our work useful, please cite:
 
 ## Related Work
 
-Explore our series on generalist game agents, from a survey of the field to scalable training and interactive evaluation. Follow the GitHub repositories for new papers, code, and updates.
+Explore our series on generalist game agents, spanning surveys, scalable training, long-horizon real-time agents, and interactive evaluation. Follow the GitHub repositories for new papers, code, and updates.
 
 ### GameDojo: interactive evaluation
 
@@ -621,6 +621,12 @@ Explore **GameDojo: Benchmarking Real-Time Interactive Agents in Video Games**, 
   url={https://openreview.net/forum?id=SDkEq8Fzvl}
 }
 ```
+
+### Gamer: long-horizon real-time agents
+
+A generalist vision-language-action model for long-horizon, real-time gameplay, combining keyboard-and-mouse control, sparse reasoning, persistent memory, and online reinforcement learning.
+
+[Project Page](https://mihoyo-gamer.github.io/) · [GitHub](https://github.com/RainBowLuoCS/Gamer) · [Paper](https://arxiv.org/abs/2611.18397) · [Hugging Face Paper](https://huggingface.co/papers/2611.18397)
 
 ## Star History
 
