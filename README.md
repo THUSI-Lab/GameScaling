@@ -586,7 +586,11 @@ If you find our work useful, please cite:
 }
 ```
 
-## Related benchmark: GameDojo
+## Related Work
+
+Explore our series on generalist game agents, from a survey of the field to scalable training and interactive evaluation. Follow the GitHub repositories for new papers, code, and updates.
+
+### GameDojo: interactive evaluation
 
 Explore **GameDojo: Benchmarking Real-Time Interactive Agents in Video Games**, our controllable benchmark of 120 boss encounters across 20 games for evaluating interactive agents, learning algorithms, and agent harnesses in real-time and time-paused settings.
 
@@ -601,9 +605,11 @@ Explore **GameDojo: Benchmarking Real-Time Interactive Agents in Video Games**, 
 }
 ```
 
-## Related survey
+### Towards Generalist Game Agents: survey
 
-Interested in game agents? Explore our survey, **Towards Generalist Game Agents: A Survey of Foundation Models in Virtual Worlds**, and follow the [Awesome-LFMs-Play-Games repository](https://github.com/THUSI-Lab/Awesome-LFMs-Play-Games) for related papers and updates.
+**Towards Generalist Game Agents: A Survey of Foundation Models in Virtual Worlds** maps foundation-model game agents, training methods, environments, and benchmarks, with a curated repository of related papers and updates.
+
+[Project Page](https://thusi-lab.github.io/Awesome-LFMs-Play-Games/) · [GitHub](https://github.com/THUSI-Lab/Awesome-LFMs-Play-Games) · [Paper](https://arxiv.org/abs/2605.09965) · [Hugging Face Paper](https://huggingface.co/papers/2605.09965)
 
 ```bibtex
 @article{zhang2026towards,
