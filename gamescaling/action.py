@@ -139,7 +139,7 @@ def _parse_strict(tail: str) -> Action:
     if m:
         body = m.group(1)
     elif _BARE_RE.match(tail) and ";" in tail:
-        # Tags are special tokens; a server that strips them returns a bare body.
+        # Also accept a markerless action body from compatible backends.
         body = tail.strip()
     else:
         return Action()

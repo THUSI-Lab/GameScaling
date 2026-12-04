@@ -15,6 +15,13 @@ action string (`<|action_start|> ... <|action_end|>`), and replays the action in
 the game. This repository contains code, configs and small assets only. It does
 not contain model weights, results or logs.
 
+In the released GameScaling checkpoints, `<|action_start|>` and `<|action_end|>`
+are ordinary text delimiters, not special tokens. vLLM requests stop on the
+string `"<|action_end|>"`; no fixed stop-token ID is required. The retained
+`skip_special_tokens: false` setting is for compatibility, not for preserving
+these text delimiters. Token-ID overrides are only for legacy/custom checkpoints
+whose tokenizer explicitly defines the corresponding action-end token.
+
 ## Release scope and evaluation protocols
 
 This release contains the GameScaling evaluation adapters, benchmark task
@@ -64,7 +71,7 @@ not, by themselves, reproduce every protocol variant or result in the paper.
 
 | Resource | Needed by | Source |
 |---|---|---|
-| Model checkpoint | all | Merged Hugging Face checkpoint. Its tokenizer must contain `<|action_start|>` and `<|action_end|>`. |
+| Model checkpoint | all | Merged GameScaling Hugging Face checkpoint, trained to emit the ordinary text delimiters `<|action_start|>` and `<|action_end|>`. |
 | UE5 game build (UE 5.5.4, Linux) | OGA | https://huggingface.co/datasets/mxlin043/OmniGameArena or https://www.modelscope.ai/datasets/mxlin043/OmniGameArena |
 | GameWorld games (~166 MB, 34 games) | GameWorld | https://github.com/gameworld-project/GameWorld-Games |
 | MCP-Reborn engine | OpenHA | Built automatically by MineStudio on the first environment reset |

@@ -89,7 +89,7 @@ class OpenHA(VLMClient, base_agent.MineCraftAgent):
         # Backend-specific sampling params forwarded verbatim as the OpenAI client's
         # extra_body (vlm_client merges its own skip_special_tokens/top_k on top).
         # Needed for checkpoints that keep generating past the first action block:
-        # {"stop_token_ids": [151670], "include_stop_str_in_output": true} halts on
+        # {"stop": ["<|action_end|>"], "include_stop_str_in_output": true} halts on
         # <|action_end|> and keeps the marker, so one request yields exactly one action.
         extra_body: Optional[dict] = None,
         system_message = None,

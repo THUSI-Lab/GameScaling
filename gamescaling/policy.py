@@ -133,7 +133,8 @@ def build_request(messages: list[dict], cfg: PolicyConfig) -> dict:
         "messages": list(messages),
         "temperature": cfg.temperature,
         "max_tokens": cfg.max_tokens,
-        # The action tags are special tokens; keep them in the decoded text.
+        # Retain special tokens for compatibility. Released action tags are
+        # ordinary text and are unaffected by this decoding option.
         "skip_special_tokens": False,
     }
     if cfg.stop:

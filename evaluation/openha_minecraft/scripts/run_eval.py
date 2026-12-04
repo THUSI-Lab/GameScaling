@@ -432,7 +432,7 @@ def main():
                    help="JSON dict of backend-specific sampling params passed through as "
                         "the OpenAI client's extra_body. Empty (default) changes nothing. "
                         "Checkpoints that roll out a whole trajectory instead of one step "
-                        "need '{\"stop_token_ids\": [151670], "
+                        "need '{\"stop\": [\"<|action_end|>\"], "
                         "\"include_stop_str_in_output\": true}' to stop at the first "
                         "<|action_end|> and keep the marker.")
     p.add_argument("--enforce_format", action="store_true")

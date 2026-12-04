@@ -280,8 +280,9 @@ Things to keep as shipped:
 - **Chat template.** Use the `chat_template.jinja` in the checkpoint folder (vLLM loads it by
   default). Do not replace it with the stock Qwen template: this one renders past turns without
   reasoning as `<think>\n\n</think>\n\n<|action_start|>...`, token-for-token as in training.
-- **Special tokens.** Requests must set `skip_special_tokens: false`, or the server strips the
-  `<|action_start|>` / `<|action_end|>` tags. `build_request` already does this.
+- **Action delimiters.** `<|action_start|>` / `<|action_end|>` are ordinary text in the
+  released checkpoints. Stop on the string `"<|action_end|>"`; no fixed stop-token ID is
+  required. `build_request` already does this.
 - **One server per GPU group.** One vLLM replica can serve several games at once, but long
   prefills (one image per history turn) make each step slower when many games share it.
 
@@ -498,8 +499,9 @@ Client defaults: `temperature=1.0`, `max_tokens=2048`, `stop=["<|action_end|>"]`
 - `Z`: scroll notches, clipped to ±5. Z>0 is up.
 - `g1..g6`: six 33 ms steps. Each group lists the keys held during that step, at most 4. An
   empty group releases all keys, but the `;` must stay.
-- `<|action_start|>` / `<|action_end|>` are special tokens. Requests must set
-  `skip_special_tokens: false` (`build_request` does), or the server strips the tags.
+- `<|action_start|>` / `<|action_end|>` are ordinary text delimiters, not special tokens.
+  vLLM stops on `stop: ["<|action_end|>"]`. The retained `skip_special_tokens: false`
+  setting is for compatibility; it is not needed to preserve these text delimiters.
   `parse_action` also accepts a bare `X Y Z ; ...` as a fallback.
 - The action is read only after the last `</think>`: a model that thinks often quotes the format
   inside its reasoning. An unclosed `<think>` means the generation was cut off; it is executed as
@@ -531,7 +533,7 @@ Tokens outside the vocabulary are dropped and recorded in `Action.dropped`.
 Before trusting the results, check:
 
 - **Parse rate.** `Decision.action.parsed` should almost always be `True`. Many failures, or many
-  `Action.truncated`, usually mean a replaced chat template, stripped special tokens, a missing
+  `Action.truncated`, usually mean a replaced chat template, incorrect stopping, a missing
   prefill, or a too-small `max_tokens`.
 - **Actions take effect.** Each chunk runs in wall-clock time (6 × 33 ms). If the game renders
   slowly, for example several game instances sharing one GPU, held keys barely move the

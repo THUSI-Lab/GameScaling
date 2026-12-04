@@ -282,7 +282,8 @@ class YourVLAAgent(BaseAgent):
             "temperature": self.temperature,
             "max_tokens": int(max_tokens),
             "stop": stop if stop is not None else self.stop,
-            # Tags are special tokens in this tokenizer; keep them in the text.
+            # Retain special tokens for compatibility; released action tags
+            # are ordinary text and unaffected by this decoding option.
             "skip_special_tokens": False,
         }
         if prefill is not None:
@@ -331,8 +332,8 @@ class YourVLAAgent(BaseAgent):
 
     def _finalize(self, text: str) -> str:
         """Repair the two ways a well-formed action can lose its tags."""
-        # Tags stripped as special tokens -> a bare ``X Y Z ; ...`` body comes
-        # back. Only wrap genuine action bodies (leading signed int + a ';') so a
+        # Accept a markerless ``X Y Z ; ...`` body from compatible backends.
+        # Only wrap genuine action bodies (leading signed int + a ';') so a
         # captioning failure still stays unparseable.
         if text and ACTION_START not in text:
             bare = text.strip()

@@ -31,10 +31,14 @@ from .qwen_vl.sft_action_parser import parse_sft_to_gameworld, parse_sft_to_key_
 # are untouched). This measures the model's true intent without editing the bench.
 _WASD_TO_ARROW = {"w": "ArrowUp", "a": "ArrowLeft", "s": "ArrowDown", "d": "ArrowRight"}
 
-# Stop generation after the first action window. <|action_end|> is token 151670
-# in the special-token checkpoints (vpt/cpt-v2/rl); overridable via env.
+# Released GameScaling checkpoints use ordinary text action delimiters. Stop on
+# the closing string; an action-end token ID is an opt-in for legacy tokenizers.
 _ACTION_END = "<|action_end|>"
-_ACTION_END_TOKEN_ID = int(os.environ.get("SFT_ACTION_END_TOKEN_ID", "151670"))
+_ACTION_END_TOKEN_ID = (
+    int(os.environ["SFT_ACTION_END_TOKEN_ID"])
+    if (os.environ.get("SFT_ACTION_END_TOKEN_ID") or "").strip()
+    else None
+)
 _VLLM_PHASE_METRICS = {
     "request_queue_time_seconds": "vllm_queue_ms",
     "request_prefill_time_seconds": "vllm_prefill_ms",
@@ -49,12 +53,15 @@ def _stop_config() -> tuple[list[str], list[int]]:
 
     SFT_STOP is a comma-separated list of stop strings (e.g. <|im_end|>).
     SFT_STOP_TOKEN_IDS is a comma-separated list of token ids (e.g. 151645).
-    If either is set, both default action_end stops are replaced (unset list → []).
+    The default is the action_end string only. SFT_ACTION_END_TOKEN_ID may add
+    a tokenizer-verified legacy token ID. If SFT_STOP or SFT_STOP_TOKEN_IDS is
+    set, both defaults are replaced (unset list → []).
     """
     stop_str = (os.environ.get("SFT_STOP") or "").strip()
     stop_ids = (os.environ.get("SFT_STOP_TOKEN_IDS") or "").strip()
     if not stop_str and not stop_ids:
-        return [_ACTION_END], [_ACTION_END_TOKEN_ID]
+        ids = [_ACTION_END_TOKEN_ID] if _ACTION_END_TOKEN_ID is not None else []
+        return [_ACTION_END], ids
     stops = [s for s in stop_str.split(",") if s] if stop_str else []
     ids = [int(x) for x in stop_ids.split(",") if x.strip()] if stop_ids else []
     return stops, ids
@@ -307,7 +314,7 @@ class Qwen3VLSFTAgent(ComputerUseAgent):
             "temperature": temperature,
             "max_tokens": int(os.environ.get("SFT_MAX_TOKENS") or self.config.max_tokens),
             # Training trajectories include <|action_end|> in assistant turns that
-            # later become multi-turn history. Default vLLM omits the stop token
+            # later become multi-turn history. Default vLLM omits the stop string
             # from content; keep it so memory matches the training distribution.
             "include_stop_str_in_output": True,
         }
@@ -318,9 +325,9 @@ class Qwen3VLSFTAgent(ComputerUseAgent):
         if stop_ids:
             payload["stop_token_ids"] = stop_ids
 
-        # Decode: default keep special tokens so <|action_start|>/<|action_end|>
-        # appear in content (and multi-turn memory). Set SFT_SKIP_SPECIAL_TOKENS=1
-        # to restore vLLM's strip-on-decode behavior.
+        # Retain special tokens for compatibility with legacy/custom tokenizers.
+        # Released action delimiters are ordinary text, unaffected by this option.
+        # SFT_SKIP_SPECIAL_TOKENS=1 restores vLLM's default decoding behavior.
         _skip = (os.environ.get("SFT_SKIP_SPECIAL_TOKENS") or "0").strip().lower()
         if _skip not in ("1", "true", "on", "yes"):
             payload["skip_special_tokens"] = False

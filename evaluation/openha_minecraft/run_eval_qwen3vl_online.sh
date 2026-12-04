@@ -320,10 +320,11 @@ TOP_LOGPROBS=${TOP_LOGPROBS:-}
 RECORD_SAMPLED_LOGPROBS=${RECORD_SAMPLED_LOGPROBS:-}
 # Stop each request after the first native GUI action.  A server-level generation
 # override is not reliably retained by every vLLM Chat Completions path, so send
-# this explicitly on every request.  Keep the stop token in the returned text;
+# this explicitly on every request.  Keep the stop string in the returned text;
 # GuiActionTokenizer requires the closing <|action_end|> marker.
-# Checkpoint-specific stopping: token for legacy CPT, string for SFT exports.
-STOP_MODE=${STOP_MODE:-token}
+# Released action delimiters are ordinary text. Token mode is an explicit
+# legacy option only for a checkpoint whose action_end token really is 151670.
+STOP_MODE=${STOP_MODE:-string}
 case "$STOP_MODE" in
     token) EXTRA_BODY_JSON=${EXTRA_BODY_JSON:-'{"stop_token_ids":[151670],"include_stop_str_in_output":true}'} ;;
     string) EXTRA_BODY_JSON=${EXTRA_BODY_JSON:-'{"stop":["<|action_end|>"],"include_stop_str_in_output":true}'} ;;

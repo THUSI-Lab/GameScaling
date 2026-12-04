@@ -80,8 +80,9 @@ fi
 echo "[EVAL] WS=$WS  GW=$GW  MODEL_DIR=$MODEL_DIR"
 [ -f "$MODEL_DIR/config.json" ] || { echo "[EVAL][FATAL] no HF model at $MODEL_DIR"; exit 21; }
 
-# Qwen3-VL and Qwen3.5 use different action token IDs. Resolve from the actual
-# export; never stop a 35B generation on the old model's token 151670.
+# Released checkpoints use an ordinary text action_end delimiter and string
+# stopping. For legacy/custom exports with an added action_end token, resolve
+# its ID from that tokenizer instead of assuming a fixed ID.
 _action_end_id=$(python3 - "$MODEL_DIR" <<'PY'
 import json, sys
 from pathlib import Path
@@ -109,7 +110,7 @@ if [ -n "$_action_end_id" ]; then
 elif [ -n "${SFT_ACTION_END_TOKEN_ID:-}" ]; then
   echo "[EVAL][FATAL] explicit action_end token is absent from tokenizer"; exit 21
 else
-  echo "[EVAL] no added action_end token; keeping the selected agent stop config"
+  echo "[EVAL] no added action_end token; defaulting to action_end string stopping (SFT_STOP/SFT_STOP_TOKEN_IDS may override)"
 fi
 export PYTHONDONTWRITEBYTECODE=1
 
@@ -158,8 +159,8 @@ if [ -n "${SFT_MEMORY_ROUNDS:-}" ]; then export SFT_MEMORY_ROUNDS; echo "[EVAL] 
 if [ -n "${SFT_RESIZE_HEIGHT:-}" ]; then export SFT_RESIZE_HEIGHT; echo "[EVAL] SFT_RESIZE_HEIGHT=$SFT_RESIZE_HEIGHT"; fi
 if [ -n "${SFT_MEMORY_KEEP_THINK:-}" ]; then export SFT_MEMORY_KEEP_THINK; echo "[EVAL] SFT_MEMORY_KEEP_THINK=$SFT_MEMORY_KEEP_THINK (keep <think> in multi-turn memory)"; fi
 if [ -n "${RUN_PRESET:-}" ]; then export RUN_PRESET; echo "[EVAL] RUN_PRESET=$RUN_PRESET (single-game, skip shards)"; fi
-# Default: do NOT skip special tokens (see qwen_3_vl_sft.py). Export so children
-# inherit; override with SFT_SKIP_SPECIAL_TOKENS=1 to strip markers on decode.
+# Retain special tokens for legacy/custom tokenizer compatibility. Released
+# action delimiters are ordinary text and unaffected by this decoding option.
 export SFT_SKIP_SPECIAL_TOKENS="${SFT_SKIP_SPECIAL_TOKENS:-0}"
 echo "[EVAL] SFT_SKIP_SPECIAL_TOKENS=$SFT_SKIP_SPECIAL_TOKENS"
 

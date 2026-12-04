@@ -183,7 +183,8 @@ def parse_chunk(text: str) -> ActionChunk:
     if m:
         body = m.group(1)
     elif re.match(r"^\s*-?\d", tail) and ";" in tail:
-        # Tags can be stripped when the tokenizer treats them as special tokens.
+        # Accept markerless responses from compatible backends. Released action
+        # tags are ordinary text; legacy/custom tokenizers may treat them differently.
         # Only accept a body that actually looks like an action, so a captioning
         # failure still registers as unparsed.
         body = tail

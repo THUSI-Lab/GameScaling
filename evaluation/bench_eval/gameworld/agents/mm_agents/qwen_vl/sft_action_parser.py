@@ -14,12 +14,12 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-# Adaptive parsing of the action string across tokenizer variants:
-#   1) WRAPPED  — older checkpoints emit the markers as plain text, so both
+# Adaptive parsing of the action string across response formats:
+#   1) WRAPPED  — released GameScaling checkpoints use plain text markers, so both
 #      <|action_start|> ... <|action_end|> appear in the decoded content.
-#   2) BARE     — newer checkpoints register the markers as *special tokens*, so
-#      vLLM strips them on decode (skip_special_tokens=True) and the content
-#      arrives as "dx dy dz ; g1 ; ... ; g6" with NO markers.
+#   2) BARE     — accept markerless responses from compatible backends as
+#      "dx dy dz ; g1 ; ... ; g6". Legacy/custom tokenizers may register the
+#      markers as special tokens and strip them during decoding.
 # We try WRAPPED first (anchored on the markers → safest, won't grab stray
 # numbers from any prose), then fall back to BARE (anchored on "3 ints + ';'" so
 # it only fires on a real action string). The BARE pattern also recovers the
@@ -108,8 +108,8 @@ def parse_sft_action(raw_text: str) -> Optional[dict]:
 
     Handled shapes:
       - WRAPPED: "<|action_start|>dx dy dz ; g1 ; ...<|action_end|>" (markers as
-        text, old checkpoints).
-      - BARE special-token: "dx dy dz ; g1 ; ..." (markers stripped by vLLM).
+        ordinary text in released GameScaling checkpoints).
+      - BARE: "dx dy dz ; g1 ; ..." (markerless responses).
       - THINK models: "<think> reasoning </think> <action>", and the messy
         variants they actually emit — action never closing </think>, a 2-int
         (dx dy) mouse prefix, keys-only with no mouse prefix, or "action</think>"

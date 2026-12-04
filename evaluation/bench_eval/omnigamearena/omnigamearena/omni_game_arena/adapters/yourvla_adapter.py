@@ -151,11 +151,11 @@ class YourVLAChunkedAdapter(KeyboardMouseChunkedAdapter):
         output degrades to a no-op chunk (all-empty steps, zero mouse) so a
         single bad generation never crashes the episode.
         """
-        # Compatibility with two tokenizer schemes:
-        #  (a) tags as PLAIN text -> ``<|action_start|>BODY<|action_end|>`` present
-        #      in the decoded content (regex extracts BODY).
-        #  (b) tags as SPECIAL tokens -> stripped by skip_special_tokens, so only a
-        #      bare ``X Y Z ; k ; ...`` BODY comes back. Accept that too, as long as
+        # Released GameScaling checkpoints use ordinary text delimiters:
+        # ``<|action_start|>BODY<|action_end|>`` (regex extracts BODY).
+        # Also accept markerless responses from compatible backends, including
+        # legacy/custom tokenizers that strip special-token markers. A bare
+        # ``X Y Z ; k ; ...`` BODY is accepted only as long as
         #      it looks like an action (leading signed int + at least one ';'), so a
         #      genuine captioning failure still degrades to a no-op.
         m = _ACTION_TAG_RE.search(text or "")
