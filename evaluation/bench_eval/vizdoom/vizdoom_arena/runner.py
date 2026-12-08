@@ -21,6 +21,7 @@ import logging
 import os
 import statistics
 import time
+import zlib
 from collections import Counter
 from typing import Any
 
@@ -39,7 +40,8 @@ BASE_SEED = 20260831
 
 
 def episode_seed(game: str, episode_index: int) -> int:
-    return BASE_SEED + abs(hash(game)) % 1000 + episode_index * 7919
+    """Stable map/episode seed, independent of process and PYTHONHASHSEED."""
+    return BASE_SEED + zlib.crc32(game.encode("utf-8")) % 1000 + episode_index * 7919
 
 
 class _VideoWriter:

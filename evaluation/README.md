@@ -187,6 +187,17 @@ These settings are fixed in `scripts/run_bench.sh`. "a5-480p" means 854x480 mode
 | GameWorld | 34 games x 5 tasks = 170 tasks, 100 steps per task | 480p, paused clock, thinking enabled, temperature 1 | 8 vLLM replicas; served model name `/model` |
 | OpenHA | 30 tasks (`task_list.json`) x 5 rollouts, 600 steps per rollout | 480p model input, optional thinking, history of 3 (actions only), calibrated mouse mapping, temperature 0.9 | 1 vLLM server, TP=1, DP=8 |
 
+**ViZDoom episode seeds.** All entrypoints use
+`20260831 + zlib.crc32(game.encode("utf-8")) % 1000 + episode_index * 7919`,
+with zero-based episode indices. The same map/episode pair therefore uses the
+same environment seed across models, processes, worker layouts and clock modes,
+independently of `PYTHONHASHSEED`. Each `result.json` records the resolved `seed`;
+an explicit `run_episode(..., seed=...)` override remains supported.
+This corrects the earlier process-randomized `hash(game)` mapping. The new
+schedule does not reconstruct seeds from earlier runs: use their recorded seeds
+for replay, and rerun comparisons on the same schedule instead of assuming old
+and new results are paired. This fixes environment seeding, not model sampling.
+
 OpenHA is reported at 480p by default. Set `OPENHA_RES=720p` to run the 720p variant (1280x720 model input). The Minecraft environment itself always renders at 640x360; resizing happens only at the model input.
 
 ### Results and acceptance checks
