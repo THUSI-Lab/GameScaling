@@ -11,8 +11,6 @@
 
 <h3 align="center">Continued Pre-Training for Embodied Agents in Diverse Virtual Worlds</h3>
 
-<p align="center"><strong>[ICLR 2027]</strong></p>
-
 <p align="center" style="line-height:1.5;margin:0.4em 0 0.3em;">
 <span style="white-space:nowrap;"><b>Kuan Zhang</b><sup>1,2,*,‡</sup></span>, <span style="white-space:nowrap;"><b>Yukun Chen</b><sup>1,3,*,‡</sup></span>, <span style="white-space:nowrap;"><b>Zhihao Yang</b><sup>1,3,*,‡</sup></span>, <span style="white-space:nowrap;">Yue Su<sup>4</sup></span>, <span style="white-space:nowrap;">Xiangnan Wu<sup>3</sup></span>, <span style="white-space:nowrap;">Zirong Chen<sup>2</sup></span>, <span style="white-space:nowrap;">Run Luo<sup>1,5,‡</sup></span>, <span style="white-space:nowrap;">Jinkun Hou<sup>6</sup></span>, <span style="white-space:nowrap;">Tao Tan<sup>1</sup></span>, <span style="white-space:nowrap;"><b>Yinhe Zheng</b><sup>1,†</sup></span>, <span style="white-space:nowrap;"><b>Yiming Li</b><sup>2,†</sup></span>
 </p>
@@ -48,6 +46,8 @@
 </p>
 
 ## News
+
+### 🎉 2026-12-17 · [Scaling in Games](https://arxiv.org/abs/2610.28698) has been accepted at ICLR 2027!
 
 - **2026-11-24**: 🎉 We released [GameDojo: Benchmarking Real-Time Interactive Agents in Video Games](https://gamedojo-benchmark.github.io/), with 120 boss encounters across 20 games. [Paper](https://arxiv.org/abs/2611.30771) · [Code](https://github.com/THUSI-Lab/GameDojo).
 - **2026-11-11**: 🎉 Evaluation code is now available for Minecraft (OpenHA), ViZDoom, OmniGameArena, and GameWorld! [Code & setup](evaluation/README.md).
