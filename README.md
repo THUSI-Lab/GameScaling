@@ -589,6 +589,9 @@ Explore **GameDojo: Benchmarking Real-Time Interactive Agents in Video Games**, 
 
 [Project Page](https://gamedojo-benchmark.github.io/) · [GitHub](https://github.com/THUSI-Lab/GameDojo) · [Hugging Face Benchmark & Dataset](https://huggingface.co/datasets/THUSI-Lab/GameDojo) · [GameDojo-4B](https://huggingface.co/THUSI-Lab/GameDojo-4B) · [Paper](https://arxiv.org/abs/2611.30771)
 
+<details>
+<summary>BibTeX</summary>
+
 ```bibtex
 @article{zhang2026gamedojo,
   title   = {GameDojo: Benchmarking Real-Time Interactive Agents in Video Games},
@@ -598,11 +601,16 @@ Explore **GameDojo: Benchmarking Real-Time Interactive Agents in Video Games**, 
 }
 ```
 
+</details>
+
 ### Towards Generalist Game Agents: survey
 
 **Towards Generalist Game Agents: A Survey of Foundation Models in Virtual Worlds** maps foundation-model game agents, training methods, environments, and benchmarks, with a curated repository of related papers and updates.
 
 [Project Page](https://thusi-lab.github.io/Awesome-LFMs-Play-Games/) · [GitHub](https://github.com/THUSI-Lab/Awesome-LFMs-Play-Games) · [Paper](https://arxiv.org/abs/2605.09965) · [Hugging Face Paper](https://huggingface.co/papers/2605.09965)
+
+<details>
+<summary>BibTeX</summary>
 
 ```bibtex
 @article{zhang2026towards,
@@ -614,11 +622,16 @@ Explore **GameDojo: Benchmarking Real-Time Interactive Agents in Video Games**, 
 }
 ```
 
+</details>
+
 ### Gamer: long-horizon real-time agents
 
 A generalist vision-language-action model for long-horizon, real-time gameplay, combining keyboard-and-mouse control, sparse reasoning, persistent memory, and online reinforcement learning.
 
 [Project Page](https://mihoyo-gamer.github.io/) · [GitHub](https://github.com/RainBowLuoCS/Gamer) · [Paper](https://arxiv.org/abs/2611.18397) · [Hugging Face Paper](https://huggingface.co/papers/2611.18397)
+
+<details>
+<summary>BibTeX</summary>
 
 ```bibtex
 @article{luo-gamer,
@@ -628,6 +641,8 @@ A generalist vision-language-action model for long-horizon, real-time gameplay, 
   year = {2026}
 }
 ```
+
+</details>
 
 ## Star History
 
