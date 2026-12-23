@@ -85,6 +85,10 @@ def main() -> int:
     ap.add_argument("--mouse-mode", default=None,
                     choices=["projective", "linear"])
     ap.add_argument("--history", type=int, default=None)
+    ap.add_argument("--history-evict-chunk", type=int, default=None,
+                    help="number of oldest history turns dropped when the window "
+                         "overflows (default 1 = sliding; larger chunks preserve "
+                         "prefix/KV-cache hits on llama.cpp / vLLM)")
     ap.add_argument("--history-reasoning", type=int, default=None)
     ap.add_argument("--temp", type=float, default=None)
     ap.add_argument("--max-tokens", type=int, default=None)
@@ -152,6 +156,12 @@ def main() -> int:
         w, h = args.resize.lower().split("x")
         resize = (int(w), int(h))
 
+    history_evict_chunk = (args.history_evict_chunk
+                           if args.history_evict_chunk is not None
+                           else int(agent_cfg.get("history_evict_chunk", 1)))
+    if history_evict_chunk < 1:
+        ap.error(f"--history-evict-chunk must be >= 1, got {history_evict_chunk}")
+
     kwargs = dict(
         served_name=args.served_name,
         model_id=args.model_id,
@@ -161,6 +171,7 @@ def main() -> int:
         agent_kind=args.agent,
         prompt_style=args.prompt_style or agent_cfg.get("prompt_style", "oga"),
         history_len=args.history if args.history is not None else int(agent_cfg.get("history_len", 20)),
+        history_evict_chunk=history_evict_chunk,
         history_reasoning_len=(args.history_reasoning if args.history_reasoning is not None
                                else int(agent_cfg.get("history_reasoning_len", 0))),
         temperature=args.temp if args.temp is not None else float(agent_cfg.get("temperature", 1.0)),
@@ -208,6 +219,7 @@ def main() -> int:
                   if args.objective_set else {})
 
     print(f"[vzd] knobs: prompt_style={kwargs['prompt_style']} history={kwargs['history_len']} "
+          f"evict={kwargs['history_evict_chunk']} "
           f"temp={kwargs['temperature']} reasoning={kwargs['reasoning']}/"
           f"{kwargs['reasoning_style']} clock={kwargs['clock_mode']} "
           f"max_steps={kwargs['max_steps']} resize={kwargs['resize']} "

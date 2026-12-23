@@ -97,6 +97,7 @@ def run_episode(
     agent_kind: str = "policy",
     prompt_style: str = "oga",
     history_len: int = 20,
+    history_evict_chunk: int = 1,
     history_reasoning_len: int = 0,
     temperature: float = 1.0,
     max_tokens: int = 96,
@@ -125,6 +126,9 @@ def run_episode(
     image_only_user: bool = False,
 ) -> dict[str, Any]:
     spec = get_game(game)
+    history_evict_chunk = int(history_evict_chunk)
+    if history_evict_chunk < 1:
+        raise ValueError(f"history_evict_chunk must be >= 1, got {history_evict_chunk}")
     steps_budget = int(max_steps or spec.max_steps)
     seed = episode_seed(game, episode_index) if seed is None else int(seed)
     system_prompt = build_system_prompt(spec, prompt_style, reasoning=reasoning,
@@ -143,7 +147,8 @@ def run_episode(
         agent = DoomPolicyAgent(
             model=model_id or served_name,
             system_prompt=system_prompt, base_url=base_url,
-            history_len=history_len, history_reasoning_len=history_reasoning_len,
+            history_len=history_len, history_evict_chunk=history_evict_chunk,
+            history_reasoning_len=history_reasoning_len,
             temperature=temperature, max_tokens=max_tokens, resize_to=resize,
             reasoning=reasoning, reasoning_style=reasoning_style,
             reasoning_max_tokens=reasoning_max_tokens, stop=stop, timeout=timeout,
@@ -413,6 +418,7 @@ def run_episode(
         },
         "parameters": {
             "history_len": history_len,
+            "history_evict_chunk": history_evict_chunk,
             "history_reasoning_len": history_reasoning_len,
             "temperature": temperature,
             "max_tokens": max_tokens,
