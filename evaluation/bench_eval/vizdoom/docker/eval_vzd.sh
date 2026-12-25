@@ -328,6 +328,7 @@ cd "$ROOT"
 OPT=()
 [ -n "${PROMPT_STYLE:-}" ]        && OPT+=(--prompt-style "$PROMPT_STYLE")
 [ -n "${HISTORY:-}" ]             && OPT+=(--history "$HISTORY")
+[ -n "${HISTORY_EVICT_CHUNK:-}" ] && OPT+=(--history-evict-chunk "$HISTORY_EVICT_CHUNK")
 [ -n "${HISTORY_REASONING:-}" ]   && OPT+=(--history-reasoning "$HISTORY_REASONING")
 [ -n "${TEMP:-}" ]                && OPT+=(--temp "$TEMP")
 [ -n "${MAX_TOKENS:-}" ]          && OPT+=(--max-tokens "$MAX_TOKENS")
